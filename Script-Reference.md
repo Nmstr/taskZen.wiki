@@ -175,4 +175,5 @@ Example 2:
 - This can both be blocking or non-blocking
 - It will default to non-blocking
 - This can execute ANY command (some might need user action; like e.g. sudo)
+
 **Caution: Scripts using this might be malicious and should always be treated with a high level of distrust! Only run these scripts when you know what you are doing and have verified that the script is safe!**
