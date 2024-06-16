@@ -31,3 +31,7 @@ To run "exampleKeyboard" type `taskZen execute exampleKeyboard` into your termin
 You can also use the -f flag to select the script by path instead of by name.
 
 To run "exampleKeybard" by path type `taskZen execute -f /home/user/.config/taskZen/exampleKeyboard.yaml` into your terminal.
+
+## Creating your first script
+
+For a guide on how to create your first script vistis [this](https://github.com/Nmstr/taskZen/wiki/Create-your-first-script) page.
