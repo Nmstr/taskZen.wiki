@@ -25,7 +25,7 @@ The next thing to set is the `speed`. The speed it the time between instructions
 
 ***
 
-Now follows the most important part of the header. `keys`. Here you define what keys your script will be using. A key is basically just a button. For example `KEY_A` corresponds to the "A" key on your keyboard. For our script we will be using the A, B and Shift key, as well as the BTN_MOUSE key. This means our key section will look like this:
+Now follows the most important part of the header. `keys`. Here you define what keys your script will be using. A key is basically just a button. For example `KEY_A` corresponds to the "A" key on your keyboard. A list of all keys can be found [here](https://github.com/Nmstr/taskZen/wiki/Available-keys). For our script we will be using the A, B and Shift key, as well as the BTN_MOUSE key. This means our key section will look like this:
 ```
 keys:
   - KEY_A
@@ -49,6 +49,7 @@ If you have multiple screens next to each other their resolution will sum up. Fo
 _Note that this is the only optional section in the header. If not set, it will default to 1920x1080._
 
 ***
+A more detailed explanation of the header can be found [here](https://github.com/Nmstr/taskZen/wiki/Script-Reference#header).
 
 Our final header should now look like this
 
@@ -80,7 +81,7 @@ Simple enough.
 
 ***
 
-Steps is a collection of modules, which consist of a `type` and a `value`. To achieve our first instruction, typing "A", we can use the most simple module available. The `tap`. A tap just presses a key and releases it immedietely afterwards. Its the same behaviour as when you tap a key on your keyboard. We can define a tap on the "A" key as follows:
+Steps is a collection of modules, which consist of a `type` and a `value`. To achieve our first instruction, typing "A", we can use the most simple module available. The `tap`. A tap just presses a key and releases it immedietely afterwards. Its the same behaviour as when you tap a key on your keyboard. A list of all available modules can be found [here](https://github.com/Nmstr/taskZen/wiki/Script-Reference#modules). We can define a tap on the "A" key as follows:
 ```
 steps:
   - type: tap
