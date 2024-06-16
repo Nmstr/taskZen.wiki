@@ -80,17 +80,17 @@ Simple enough.
 
 ***
 
-Each step consists of a `type` and a `value`. To achieve our first instruction, typing "A", we can use the most simple type available. The `tap`. A tap just presses a key and releases it immedietely afterwards. Its the same behaviour as when you tap a key on the keyboard. We can define a tap on the "A" key as follows:
+Steps is a collection of modules, which consist of a `type` and a `value`. To achieve our first instruction, typing "A", we can use the most simple module available. The `tap`. A tap just presses a key and releases it immedietely afterwards. Its the same behaviour as when you tap a key on your keyboard. We can define a tap on the "A" key as follows:
 ```
 steps:
   - type: tap
     value: KEY_A
 ```
-_Note that the `steps` keywords only is for the first instruction. The following instructions will be under the same tap keyword_
+_Note that the `steps` keywords is only defined once for all following modules._
 
 ***
 
-Next we wait half a second. This is achieved using the `wait` type. The wait type just takes a value. It will then wait for n amounts of ms. We want to wait half a second, thus we will be using the value 500. This is our wait section:
+Next we wait half a second. This is achieved using the `wait` module. The wait module just takes one value and then waits for that amount of time (in ms). We want to wait half a second, thus we will be using the value 500. This is our wait module:
 ```
   - type: wait
     value: 500
@@ -98,7 +98,7 @@ Next we wait half a second. This is achieved using the `wait` type. The wait typ
 
 ***
 
-Now we can again use the `tap` type to write a capital B. One more feature tap is to add modifiers. To press shift while tapping B, we can use a modifier with the value `SHIFT`. To do this we can do the same thing as before, but need to add the modifier at the end. Just like this:
+Now we can again use the `tap` module to write a capital B. One more feature of tap is that it can add modifiers. To press shift while tapping B, we can use a `SHIFT` modifier. To do this we can do the same thing as before, but need to add the modifier at the end. Just like this:
 ```
   - type: tap
     value: KEY_B
@@ -107,7 +107,7 @@ Now we can again use the `tap` type to write a capital B. One more feature tap i
 
 ***
 
-Now something interesting again. Moving the mouse to an absolute position. For that taskZen provides the `move-absolute` type. It takes 2 arguments. X and y. These are the positions the mouse should be put at. We want to put our mouse to X=500 and Y=500. This is how we do that:
+Now something interesting again. Moving the mouse to an absolute position. For that taskZen provides the `move-absolute` module. It takes 2 arguments. X and y. These are the positions the mouse should be put at. We want to put our mouse to X=500 and Y=500. This is how we do that:
 ```
   - type: move-absolute
     x: 500
@@ -118,7 +118,7 @@ _Note that mouse movement requires BTN_MOUSE to be set_
 
 ***
 
-Now we wait again. Simple enough. We can just copy the block we already have. Nothing special here.
+Now we wait again. Simple enough. We can just copy the module we already have. Nothing special here.
 
 ```
   - type: wait
@@ -127,7 +127,7 @@ Now we wait again. Simple enough. We can just copy the block we already have. No
 
 ***
 
-For our last instruction we want to move the mouse relative to its current position. For this taskZen offers `move-relative`. The usage is exactly the same as with `move-absolute`. To move 100 units down we can just increase Y by 100 while keeping X the same. To do this, write this:
+For our last instruction we want to move the mouse relative to its current position. For this taskZen offers the `move-relative` module. The usage is exactly the same as with the `move-absolute` module. To move 100 units down we can just increase Y by 100 while keeping X the same. To do this, write this:
 ```
   - type: move-relative
     x: 0
