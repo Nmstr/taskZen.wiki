@@ -25,7 +25,7 @@ The next thing to set is the `speed`. The speed it the time between instructions
 
 ***
 
-Now follows the most important part. `keys`. Here you define what keys your script will be using. A key is basically just button. For example `KEY_A` corresponds to the "A" key on your keyboard. For our script we will be using the A and B key, aswell as the BTN_MOUSE key. This means our key section will look like this:
+Now follows the most important part. `keys`. Here you define what keys your script will be using. A key is basically just a button. For example `KEY_A` corresponds to the "A" key on your keyboard. For our script we will be using the A and B key, aswell as the BTN_MOUSE key. This means our key section will look like this:
 ```
 keys:
   - KEY_A
@@ -42,6 +42,7 @@ screen:
   width: 1920
   height: 1080
 ```
+This is what we will be using here.
 If you have multiple screens next to each other their resolution will sum up. For example for 2 1920x1080 displays next to each other it would look like this:
 ```
 screen:
