@@ -1,0 +1,178 @@
+# Header
+
+The header is the top most part of any script. It defines the scripts properties.
+
+### Name
+
+The name of the script.
+
+Example:
+`name: exampleScript`
+
+- This is required.
+- This may contain spaces but will not be executable, if it does so.
+
+### Speed
+
+The execution speed of the script. It determines the delay between the execution of modules. The value is in ms.
+
+Example:
+`speed 100`
+
+- This is required.
+- This may only be an int.
+
+### Keys
+
+The keys your script has access to during execution.
+
+Example:
+```
+keys:
+  - KEY_A
+  - KEY_B
+  - KEY_LEFTSHIFT
+  - BTN_MOUSE
+```
+
+- This is required.
+- This needs to have at least one key.
+- A list of all available keys can be found [here](https://github.com/Nmstr/taskZen/wiki/Available-keys).
+
+### Screen
+
+This resolution of your screens.
+
+Example:
+```
+screen:
+  width: 1920
+  height: 1080
+```
+
+- This is optional. It will default to 1920x1080.
+- This is required for proper positioning when using move-absolute.
+- On multi monitor setups the monitors should be treated as one big monitor. So 2 1920x1080 displays next to each other will result in one 3840x1080 display.
+
+# Body
+
+The body is the main part of the script. It contains one `steps` element. This steps element is filled with modules.
+
+Example:
+```
+steps:
+  - type: tap
+    value: KEY_A
+```
+
+## Modules
+
+### Wait
+
+This waits n amount of ms. N is specified in the value field.
+
+Example:
+```
+  - type: wait
+    value: 250
+```
+
+- The value may only be an int.
+- This still waits for the execution defined in the `speed` section of the header. Thus a value of 250 and a `speed` value of 100 would result in a total waiting time of 450ms (100+250+100)
+
+### Tap
+
+This taps any key once. Modifiers may be applied.
+
+Example:
+```
+  - type: tap
+    value: KEY_A
+```
+Example 2:
+```
+  - type: tap
+    value: KEY_A
+    modifier: SHIFT
+```
+
+- This only taps the key once.
+- This only handles one key.
+- Available modifiers:
+  - SHIFT
+
+### Press
+
+This presses a key down.
+
+Example:
+```
+  - type: press
+    value: KEY_A
+```
+
+- The key will remain pressed until released.
+
+### Release
+
+This releases a pressed key.
+
+Example:
+```
+  - type: release
+    value: KEY_A
+```
+
+- This does nothing on keys not pressed down.
+
+### Move-absolute
+
+This moves the mouse to an absolute position on the screen. It takes x and y as an input.
+
+Example:
+```
+  - type: move-absolute
+    x: 500
+    y: 500
+```
+
+- The position is absolute.
+- The mouse movement is instantaneous.
+- For accurate positioning the screen section in the header needs to be configured correctly.
+- BTN_MOUSE is required to be in the header under `keys` for this to work.
+
+### Move-relative
+
+This moves the mouse to position on the screen relative to the current position of the mouse. It takes x and y as an input.
+
+Example:
+```
+  - type: move-relative
+    x: 100
+    y: 50
+```
+
+- The position is relative to the mouse cursor.
+- The mouse movement is instantaneous.
+- BTN_MOUSE is required to be in the header under `keys` for this to work.
+
+### Exec
+
+This is used to execute terminal commands. It can be run both blocking and non-blocking.
+
+Example:
+```
+  - type: exec
+    value: notify-send "Example"
+```
+Example 2:
+```
+  - type: exec
+    value: /path/to/some/application
+    blocking: True
+```
+
+- This can both be blocking or non-blocking
+- It will default to non-blocking
+- This can execute ANY command (some might need user action; like e.g. sudo)
+**Caution: Scripts using this might be malicious and should always be treated with a high level of distrust! Only run these scripts when you know what you are doing and have verified that the script is safe!**
