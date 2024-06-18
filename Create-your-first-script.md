@@ -1,7 +1,7 @@
 ## Introduction
 
-Scripts are .yaml files used by taskZen to automate tasks. This page will walk you through on how to create your own script from scratch.
-This page will be using vim to create them. Though, you can use any text editor you'd like.
+Scripts are .yaml files used by taskZen to automate tasks. This page will walk you through on how to create your own script from scratch. If you already know the basics and what to create more advanced scripts you can view the script reference [here](https://github.com/Nmstr/taskZen/wiki/Script-Reference).
+This page will be using vim to create them. Though, you can use any text editor you like.
 
 Scripts are located in "~/.config/taskZen/". Create a .yaml file here and open it.
 
@@ -77,6 +77,7 @@ This is what we want to do with our script:
 * Move the mouse to an absolute position
 * Wait another half a second
 * Move the mouse 100 units down from there
+
 Simple enough.
 
 ***
@@ -182,4 +183,4 @@ Available scripts:
 ```
 Here we can see that our script is indeed present. Now the execution. Type `taskZen execute exampleScript` into your terminal and enjoy the result of what you have just created!
 
-Now, this is a very basic and arguably pretty useless script. However these are the fundamentals needed to create more sophisticated scripts, ultimately making a lot of stuff easier.
+Now, this is a very basic and arguably pretty useless script. However these are the fundamentals needed to create more sophisticated scripts, ultimately making a lot of stuff easier. To see how to create more advanced scripts you can view the script reference [here](https://github.com/Nmstr/taskZen/wiki/Script-Reference).
