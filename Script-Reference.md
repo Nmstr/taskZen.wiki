@@ -78,7 +78,7 @@ Example:
 ```
 
 - The value may only be an int.
-- This still waits for the execution defined in the `speed` section of the header. Thus a value of 250 and a `speed` value of 100 would result in a total waiting time of 450ms (100+250+100)
+- This still waits for the execution speed defined in the `speed` section of the header. Thus a value of 250 and a `speed` value of 100 would result in a total waiting time of 450ms (100+250+100)
 
 ### Tap
 
@@ -177,3 +177,48 @@ Example 2:
 - This can execute ANY command (some might need user action; like e.g. sudo)
 
 **Caution: Scripts using this might be malicious and should always be treated with a high level of distrust! Only run these scripts when you know what you are doing and have verified that the script is safe!**
+
+### Loops
+
+This is used to create loops. Loops can loop over any amount of any module for any amount of iterations.
+
+Example 1 (1 subStep):
+```
+  - type: loop
+    value: 5
+    subSteps:
+      - type: tap
+        value: KEY_A
+```
+
+Example 2 (multiple Substeps):
+```
+  - type: loop
+    value: 10
+    subSteps:
+      - type: move-relative
+        x: 100
+        y: 0
+      - type: wait
+        value: 100
+```
+
+Example 3 (nested loops):
+```
+  - type: loop
+    value: 3
+    subSteps:
+      - type: tap
+        value: KEY_A
+      - type: loop
+        value: 3
+        subSteps:
+          - type: tap
+            value: KEY_B
+```
+
+- Loops may contain multiple subSteps.
+- Loops cab be nested.
+- Loops can not not be nested infinitely, as the max recursion limit may be reached.
+- The value "value" indicates how many times the loop is repeated.
+- The value "value" may only be an int.
