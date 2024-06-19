@@ -13,10 +13,11 @@ Prerequisites: Make sure you have Python, pip, python3-venv, and git installed o
 `cd taskZen/src/`
 
 3. Install the dependencies inside a virtual enviorment
-
-`python3 -m venv .venv`
-`. .venv/bin/activate`
-`pip install -r requirements.txt`
+```
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
 
 _If you have problems installing pyevdev take a look at [this](https://github.com/Nmstr/taskZen/wiki/Installation#troubleshooting-pyevdev-installation) section._
 
