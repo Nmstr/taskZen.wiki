@@ -41,7 +41,7 @@ keys:
 
 ### Screen
 
-This resolution of your screens.
+This is the resolution of your screens.
 
 Example:
 ```
@@ -53,6 +53,21 @@ screen:
 - This is optional. It will default to 1920x1080.
 - This is required for proper positioning when using move-absolute.
 - On multi monitor setups the monitors should be treated as one big monitor. So 2 1920x1080 displays next to each other will result in one 3840x1080 display.
+
+### Variables
+
+Example:
+```
+variables:
+  distance: 1
+  startPositionX: 50
+  startPositionY: 300
+  iterations: 3
+```
+
+- Variable names may not contain spaces
+
+Here you need to define any variables you have in your script.
 
 # Body
 
@@ -101,7 +116,7 @@ Example 2:
 - Available modifiers:
   - SHIFT
 
-### Press
+### press
 
 This presses a key down.
 
@@ -113,7 +128,7 @@ Example:
 
 - The key will remain pressed until released.
 
-### Release
+### release
 
 This releases a pressed key.
 
@@ -125,7 +140,7 @@ Example:
 
 - This does nothing on keys not pressed down.
 
-### Move-absolute
+### move-absolute
 
 This moves the mouse to an absolute position on the screen. It takes x and y as an input.
 
@@ -141,7 +156,7 @@ Example:
 - For accurate positioning the screen section in the header needs to be configured correctly.
 - BTN_MOUSE is required to be in the header under `keys` for this to work.
 
-### Move-relative
+### move-relative
 
 This moves the mouse to position on the screen relative to the current position of the mouse. It takes x and y as an input.
 
@@ -156,7 +171,7 @@ Example:
 - The mouse movement is instantaneous.
 - BTN_MOUSE is required to be in the header under `keys` for this to work.
 
-### Exec
+### exec
 
 This is used to execute terminal commands. It can be run both blocking and non-blocking.
 
@@ -178,7 +193,7 @@ Example 2:
 
 **Caution: Scripts using this might be malicious and should always be treated with a high level of distrust! Only run these scripts when you know what you are doing and have verified that the script is safe!**
 
-### Loops
+### loop
 
 This is used to create loops. Loops can loop over any amount of any module for any amount of iterations.
 
@@ -222,3 +237,64 @@ Example 3 (nested loops):
 - Loops can not not be nested infinitely, as the max recursion limit may be reached.
 - The value "value" indicates how many times the loop is repeated.
 - The value "value" may only be an int.
+
+### modify-variable
+
+This is used to modify variables. It supports setting, adding, subtracting, multiplying and dividing them.
+
+Example 1 (set):
+```
+- type: modify-variable
+  variable: distance
+  operation: set
+  value: 50
+```
+
+Example 2 (add):
+```
+- type: modify-variable
+  variable: distance
+  operation: add
+  value: 10
+```
+
+Example 3 (subtract):
+```
+- type: modify-variable
+  variable: distance
+  operation: subtract
+  value: 50
+```
+
+Example 4 (multiply):
+```
+- type: modify-variable
+  variable: distance
+  operation: multiply
+  value: 5
+```
+
+Example 5 (divide):
+```
+- type: modify-variable
+  variable: distance
+  operation: divide
+  value: 2
+```
+
+- Add, subtract, multiply and divide may only deal with numbers.
+- Variables need to first be defined in the header.
+
+## Other
+
+This section describes other behaviors of scripts that do not fit in any other category.
+
+### Usage of Variables
+
+Variables can be used anywhere, where a value is used. Just replace the value with `$variableName`. For example, if you have a variable called sleepTime you can use it like this:
+```
+- type: wait
+  value: $sleepTime
+```
+
+If `sleepTime` is set to 100, then this would sleep for 100ms.
