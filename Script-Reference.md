@@ -56,6 +56,8 @@ screen:
 
 ### Variables
 
+Here you need to define any variables you have in your script.
+
 Example:
 ```
 variables:
@@ -66,8 +68,6 @@ variables:
 ```
 
 - Variable names may not contain spaces
-
-Here you need to define any variables you have in your script.
 
 # Body
 
