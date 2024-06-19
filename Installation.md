@@ -16,7 +16,7 @@ Prerequisites: Make sure you have Python, pip, and git installed on your system.
 
 `pip install -r requirements.txt`
 
-_If you have problems installing pyevdev take a look at [this](https://github.com/Nmstr/taskZen/wiki/Installation#troubleshooting-pyevdev-installation) section.
+_If you have problems installing pyevdev take a look at [this](https://github.com/Nmstr/taskZen/wiki/Installation#troubleshooting-pyevdev-installation) section._
 
 4. (Optional) Put the program into your path
 
