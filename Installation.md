@@ -27,3 +27,17 @@ Prerequisites: Make sure you have Python, pip, and git installed on your system.
 6. (Optional) Clone the example scripts into the scripts directory
 
 `cp -r ../examples/* ~/.config/taskZen/`
+
+### Troubleshooting pyevdev installation
+
+One package required is pyevdev. On some systems it does not install properly out of the box. For example Fedora 40 is one of those.
+
+You will need `linux/input.h` and `linux/input-event-codes.h`, which are part of the Linux Kernel Headers, as well as gcc installed on your system.
+
+Depending on your distro, you will need to use one of these commands:
+```
+dnf install gcc kernel-headers-$(uname -r)
+apt-get install gcc linux-headers-$(uname -r)
+emerge sys-devel/gcc sys-kernel/linux-headers
+pacman -S gcc linux-headers
+```
