@@ -33,7 +33,9 @@ _If you have problems installing pyevdev take a look at [this](https://github.co
 
 `cp -r ../examples/* ~/.config/taskZen/`
 
-### Troubleshooting pyevdev installation
+## Troubleshooting
+
+### Pyevdev installation
 
 One package required is pyevdev. On some systems it does not install properly out of the box. For example Fedora 40 is one of those.
 
@@ -45,4 +47,13 @@ dnf install gcc kernel-headers-$(uname -r)
 apt-get install gcc linux-headers-$(uname -r)
 emerge sys-devel/gcc sys-kernel/linux-headers
 pacman -S gcc linux-headers
+```
+
+### /dev/uinput cannot be opened for writing
+
+`/dev/uinput cannot be opened for writing` is a permission issue. Unfortunately running taskZen as root results in unwanted side-effects and thus isnt advised.
+
+An easy solution for this problem is to give yourself the necessary permissions. This can be done using this command:
+```
+sudo chmod a+rw /dev/uinput
 ```
