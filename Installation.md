@@ -2,7 +2,7 @@
 
 This section describes how to run taskZen directly from the source code.
 
-Prerequisites: Make sure you have Python, pip, and git installed on your system.
+Prerequisites: Make sure you have Python, pip, python3-venv, and git installed on your system.
 
 1. Clone the repo
 
@@ -12,8 +12,10 @@ Prerequisites: Make sure you have Python, pip, and git installed on your system.
 
 `cd taskZen/src/`
 
-3. Install the dependencies
+3. Install the dependencies inside a virtual enviorment
 
+`python3 -m venv .venv`
+`. .venv/bin/activate`
 `pip install -r requirements.txt`
 
 _If you have problems installing pyevdev take a look at [this](https://github.com/Nmstr/taskZen/wiki/Installation#troubleshooting-pyevdev-installation) section._
