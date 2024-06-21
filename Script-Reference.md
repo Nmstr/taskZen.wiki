@@ -233,8 +233,7 @@ Example 3 (nested loops):
 ```
 
 - Loops may contain multiple subSteps.
-- Loops cab be nested.
-- Loops can not not be nested infinitely, as the max recursion limit may be reached.
+- Loops can be nested.
 - The value "value" indicates how many times the loop is repeated.
 - The value "value" may only be an int.
 
@@ -284,6 +283,52 @@ Example 5 (divide):
 
 - Add, subtract, multiply and divide may only deal with numbers.
 - Variables need to first be defined in the header.
+
+### if
+
+This is used to check if the given input is true or false and if it is so execute one of 2 branches.
+
+Valid operations are: `bool` (checks if bool is true or false), `==`, `!=`, `>`, `<`, `>=` and `<=`.
+
+Example 1 (trueSteps | operation: bool):
+```
+- type: if
+  operation: bool
+  value1: True
+  trueSteps:
+  - type: tap
+    value: KEY_1
+```
+Example 2 (falseSteps | operation: ==):
+```
+- type: if
+  operation: "=="
+  value1: $variableName
+  value2: 25
+  falseSteps:
+  - type: tap
+    value: KEY_1
+```
+Example 3 (Both | operation: <):
+```
+- type: if
+  operation: "<"
+  value1: $variableName
+  value2: 100
+  trueSteps:
+  - type: tap
+    value: KEY_1
+  falseSteps:
+  - type: tap
+    value: KEY_2
+```
+
+- If statements may contain multiple trueSteps or falseSteps.
+- If statements may contain both trueSteps and falseSteps.
+- If statements can also only contain trueSteps or falseSteps.
+- If statements can be nested.
+- The value2 field is not required for the bool operation.
+- The `==`, `!=`, `>`, `<`, `>=` and `<=` operations all work pretty much the same.
 
 ## Other
 
